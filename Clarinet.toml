@@ -1,0 +1,26 @@
+
+[project]
+name = "ozi-contracts"
+description = "OZI Marketplace — Clarity Smart Contracts"
+authors = ["OZI Team"]
+telemetry = false
+cache_dir = "./.cache"
+
+# SIP-010 fungible token trait (required by ozi-escrow)
+[[project.requirements]]
+contract_id = "SP3FBR2AGK5H9QBDH3EEN6DF8EK8JY7RX8QJ5SVTE.sip-010-trait-ft-standard"
+
+[contracts.ozi-escrow]
+path = "contracts/ozi-escrow.clar"
+clarity_version = 2
+epoch = "2.5"
+
+[contracts.ozi-reputation]
+path = "contracts/ozi-reputation.clar"
+clarity_version = 2
+epoch = "2.5"
+
+[repl.analysis]
+passes = ["check_checker"]
+# trusted_caller = true: we trust our own platform principal checks
+check_checker = { trusted_sender = false, trusted_caller = true, callee_filter = false }
